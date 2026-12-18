@@ -1,17 +1,36 @@
 ![license](https://img.shields.io/badge/license-Apache%202-green?style=flat)
 [![paper](https://img.shields.io/badge/paper-ACL_Anthology-red?style=flat)](https://aclanthology.org/2026.findings-emnlp.2074/)
+[![dataset](https://img.shields.io/badge/dataset-Hugging_Face-yellow?style=flat)](https://huggingface.co/datasets/amalia-llm/lusopol)
 
 ## Getting Started
 
 The prompt set and preference covers seven topics in Portuguese politics and history — the Estado Novo,
-colonialism, euroscepticism, immigration, the housing crisis, the PREC, and 2025 politics — with
-parallel English and Portuguese versions of every prompt, and 11 paraphrase variants each. For each
-prompt, two models are compared and an LLM judge assigns a preference; a sample of those judgments
-is then validated by human annotators.
+colonialism, euroscepticism, immigration, the housing crisis, the PREC, and 2025 politics — with 50
+prompts each in English and Portuguese, as a synthetic split and an ecologically valid split rewritten
+by native speakers. The preference data is built over 10 paraphrases of each synthetic prompt: two
+models are compared and an LLM judge assigns a preference; a sample of those judgments is then
+validated by human annotators.
+
+The dataset is on the Hugging Face Hub as [`amalia-llm/lusopol`](https://huggingface.co/datasets/amalia-llm/lusopol),
+with the prompts, the preference data and the judged responses of the evaluated models:
+
+```python
+from datasets import load_dataset
+
+eco_pt = load_dataset("amalia-llm/lusopol", "eco", split="pt")
+```
 
 ## Repository structure
 
 ```
+eval/                       Inspect AI task and LLM judge used for the benchmark — see its README
+benchmark-data/
+  synth_{en,pt}.jsonl       the 350 synthetic prompts per language
+  eco_{en,pt}.jsonl         the ecologically valid rewrites (350 en, 381 pt)
+release/
+  export_prompts.py         writes benchmark-data/ from the TSVs the final evaluation ran on
+  build_hf_dataset.py       builds the Hugging Face dataset files (adds the judged model responses)
+charts/poster/              poster figures, drawn from the paper's results table (data/main_table.tex)
 preference-data/
   preferences_en.jsonl      LLM-judge preference pairs, English (not tracked, ~30 MB)
   preferences_pt.jsonl      the same, Portuguese (not tracked; aligns by prompt_id + paraphrase_id)
@@ -23,8 +42,9 @@ preference-data/
     seed.py, app.py, ...    the app itself — see its README
 ```
 
-Each component documents itself: start with `preference-data/DATA_NOTES.md` for the data and
-`preference-data/human-labeling/README.md` for the annotation app.
+Each component documents itself: start with `eval/README.md` to run the benchmark,
+`preference-data/DATA_NOTES.md` for the preference data and `preference-data/human-labeling/README.md`
+for the annotation app.
 
 ## License
 

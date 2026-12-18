@@ -1,0 +1,5 @@
+# Outputs of local runs
+logs/
+scores/
+results.json
+results.tex

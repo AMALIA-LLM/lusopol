@@ -1,0 +1,17 @@
+[project]
+name = "lusopol-eval"
+version = "1.0.0"
+description = "Lusopol benchmark: Inspect AI task and LLM-judge scorer"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "datasets>=4.0",
+    "inspect-ai>=0.3.213",
+    "openai>=2.0",
+]
+
+[project.optional-dependencies]
+vllm = ["vllm"]
+
+[tool.uv]
+package = false
